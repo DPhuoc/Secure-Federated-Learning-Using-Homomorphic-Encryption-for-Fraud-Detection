@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+service FheCoordinator {
+  rpc RegisterClient (ClientJoinRequest) returns (JoinResponse);
+  rpc SubmitCiphertext (CiphertextMessage) returns (CiphertextMessage);
+}
+
+message ClientJoinRequest {
+  string client_id = 1;
+  string host = 2;
+  int32 port = 3;
+  bytes crypto_context = 4;
+  bytes public_key = 5;
+  string scheme = 6;
+}
+
+message JoinResponse {
+  bool ready = 1;
+  repeated string client_ids = 2;
+  repeated string hosts = 3;
+  repeated int32 ports = 4;
+}
+
+message CiphertextMessage {
+  string sender_id = 1;
+  bytes crypto_context = 2;
+  string ciphertext = 3;
+}
